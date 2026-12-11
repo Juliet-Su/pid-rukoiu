@@ -70,6 +70,14 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
 
+    // На телефоні після переходу за посиланням (зокрема на якір тієї ж сторінки) меню ховається.
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        document.documentElement.classList.remove("repo-nav-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
     document.documentElement.classList.add("has-repo-nav");
     document.body.appendChild(toggle);
     document.body.appendChild(nav);
