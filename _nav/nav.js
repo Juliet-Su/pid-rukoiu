@@ -40,7 +40,7 @@
       a.href = root + page.path;
       var target = new URL(a.href);
       if (normalize(target.pathname) === normalize(location.pathname) &&
-          target.search === location.search) {
+          target.search === location.search && !target.hash) {
         a.setAttribute("aria-current", "page");
       }
       li.appendChild(a);

@@ -4,6 +4,8 @@
 
 Репо: https://github.com/Juliet-Su/pid-rukoiu · Сайт: https://juliet-su.github.io/pid-rukoiu/
 
+Висновки ресерчу — у research/research.md.
+
 Роль асистента в проєкті: product design engineer.
 
 ## Суть

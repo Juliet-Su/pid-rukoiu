@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Під рукою — дослідження</title>
+  <style>
+    :root {
+      --text: #1f2328; --muted: #59636e; --line: #e4e2dd; --bg: #fbfaf8; --card: #fff;
+      --head: #f3f2ef; --link: #2f5bb7; --yes: #1a7f37; --part: #9a6700; --no: #c4314b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 1120px; padding: 56px 56px 96px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
+    h2 { font-size: 28px; margin: 0 0 20px; padding-top: 8px; }
+    h3 { font-size: 19px; margin: 32px 0 12px; }
+    section { padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 820px; }
+    .lead b { color: var(--text); }
+    code { font: 13px/1.4 ui-monospace, Consolas, monospace; background: var(--head); padding: 2px 6px; border-radius: 4px; }
+    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--head); font-weight: 600; white-space: nowrap; }
+    tbody th { font-weight: 600; width: 180px; }
+    .matrix td { min-width: 190px; }
+    .src { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-right: 4px; }
+    .yes { background: #dafbe1; color: var(--yes); }
+    .part { background: #fff8c5; color: var(--part); }
+    .no { background: #ffebe9; color: var(--no); }
+    .nd { font-weight: 600; color: var(--no); }
+    .score { font-weight: 700; font-size: 16px; }
+    ol, ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+    .card h4 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 6px 0; font-size: 14.5px; }
+    .card.bad { border-left: 4px solid var(--no); }
+    .card.good { border-left: 4px solid var(--yes); }
+    .note { background: #fff8c5; border: 1px solid #eedc82; border-radius: 10px; padding: 12px 16px; font-size: 14.5px; margin: 16px 0; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 16px 0; }
+    .shots.wide { grid-template-columns: 1fr; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+    .shots.wide figure img { height: auto; }
+    figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    figcaption b { color: var(--text); display: block; }
+    @media (max-width: 720px) { main { padding: 24px 16px 64px; } h1 { font-size: 30px; } }
+  </style>
+  <script src="../_nav/nav.js" data-root="../" defer></script>
+</head>
+<body>
+<main>
+  <h1>Дослідження: Під рукою</h1>
+  <p class="lead"><b>Ключова задача:</b> медсестра посеред зміни, однією рукою й у стресі, за кілька секунд відкриває потрібну процедуру й виконує її крок за кроком (<a href="../CLAUDE.md">CLAUDE.md</a>, «Суть»).</p>
+  <p class="lead">Зведення кроків 03–06, стан на 2026-12-11. Повний текст з усіма посиланнями — <a href="research.md">research.md</a>.</p>
+
+  <section id="dzherela">
+    <h2>Звідки дані</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Джерело</th><th>Що це</th></tr></thead>
+      <tbody>
+        <tr><th>Власний акаунт</th><td><b>Нічого.</b> Теки <code>research/screens/own/</code> немає: перевірено перед кожним кроком і ще раз перед публікацією цієї сторінки. Скрінів із вашого акаунта в дослідженні немає.</td></tr>
+        <tr><th>Публічні сторінки</th><td>Сайти Медичної справи, ДЕЦ, Eolas, iFixit, сторінки в Google Play та App Store, описи, відгуки, довідка Google. Скріни знято без входу, вони лежать у <code>research/screens/</code>. Знімки з магазинів маркетингові й показують найкращий стан.</td></tr>
+        <tr><th>«Доступ обмежений»</th><td>Екран закритий логіном, його не відкривали.</td></tr>
+        <tr><th>«Дані не підтверджені»</th><td>Підтвердження в зібраних джерелах немає. Нічого не вигадано.</td></tr>
+        <tr><th>Файли кроків</th><td><a href="notes/03-competitors.md">03-competitors.md</a>, <a href="notes/04-matrix.md">04-matrix.md</a>, <a href="notes/05-benchmark.md">05-benchmark.md</a>, <a href="notes/06-patterns.md">06-patterns.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="konkurenty">
+    <h2>Конкуренти</h2>
+    <p>П'ять продуктів зі списку <a href="notes/03-competitors.md">кроку 03</a>. Осі матриці — ключова задача брифу й головне для аудиторії: «відповідь за кілька секунд, зрозуміла навіть у стресі». Позначки [М-…] ведуть до <a href="notes/04-matrix.md#джерела">списку джерел матриці</a>.</p>
+
+    <div class="table-wrap"><table class="matrix">
+      <thead><tr><th>Вісь</th><th>Медична справа · ХАРД</th><th>First Aid (IFRC/ТЧХУ) · ХАРД</th><th>Реєстр ДЕЦ МОЗ · СОФТ</th><th>Eolas Medical · АСПІР.</th><th>iFixit · АСПІР.</th></tr></thead>
+      <tbody>
+        <tr><th>Перший екран</th>
+          <td>Банер «Експертус Медзаклад», стаття для керівників, cookie. Про маніпуляції нічого <span class="src">[скрін medsprava-home]</span></td>
+          <td>«Дізнайтеся»: пошук, план навчання 0/11 <span class="src">[М-FA-GP, знімок 1]</span></td>
+          <td>Пошук, банер, хвороби за абеткою <span class="src">[скрін dec-registry]</span></td>
+          <td>Простір відділення, великий пошук, плитки <span class="src">[М-EO-GP, знімок 1]</span></td>
+          <td>«What do you need to fix?», категорії <span class="src">[скрін ifixit-guides]</span></td></tr>
+        <tr><th>Як проходить ключова задача</th>
+          <td>Меню → рубрика → змішаний список → стаття. Кроки подано картинкою таблиці Word, повний алгоритм — через «Скачати» <span class="src">[скрін medsprava-article-steps; М-MS-A]</span></td>
+          <td>«Надати допомогу» → ситуація → нумеровані кроки з дії <span class="src">[М-FA-GP, знімок 5]</span></td>
+          <td>Пошук → картка хвороби → таблиця документів → PDF ≈2 МБ <span class="src">[скрін dec-entry; М-DEC-E]</span></td>
+          <td>Пошук або плитка → документ. Сам протокол — <b>доступ обмежений</b> <span class="src">[М-EO-GP; М-EO-AS]</span></td>
+          <td>Інструменти з фото → «Go to step 1» → 10 кроків із фото <span class="src">[скрін ifixit-guide; М-IFX-G]</span></td></tr>
+        <tr><th>Відповідь за кілька секунд</th>
+          <td><span class="tag no">Ні</span> дрібний текст на картинці</td>
+          <td><span class="tag part">Частково</span> перший екран — навчання; скарги на тести <span class="src">[М-FA-GP; М-FA-AS]</span></td>
+          <td><span class="tag no">Ні</span> відповідь у PDF</td>
+          <td><span class="tag part">Частково</span> «too many clicks» <span class="src">[М-EO-AS]</span></td>
+          <td><span class="tag yes">Так</span> для підготовки; до кроку 1 ще вступ</td></tr>
+        <tr><th>Завершення</th>
+          <td>Немає; завантаження — <b>доступ не підтверджено</b></td>
+          <td>Нагороди в навчанні <span class="src">[М-FA-GP, знімок 4]</span></td>
+          <td>Немає, лише PDF</td>
+          <td><b>Доступ обмежений</b></td>
+          <td>«7 other people completed» <span class="src">[М-IFX-G]</span></td></tr>
+        <tr><th>Мова</th><td>Українська</td><td>Українська, 27 мов</td><td>Українська, EN</td><td>Лише EN</td><td>Сайт EN</td></tr>
+        <tr><th>Офлайн</th><td>Не перевірено (сайт)</td><td><span class="tag yes">Так</span> вміст передзавантажено</td><td>Лише збережений PDF</td><td><span class="tag yes">Так</span> для просторів <span class="src">[М-EO-AS]</span></td><td>Не зазначено</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+      <div class="card">
+        <h4>Три спільні патерни ринку</h4>
+        <ol>
+          <li><b>Пошук як головний вхід</b> у First Aid, ДЕЦ, Eolas, iFixit. Користувачі просять пошук «по всіх матеріалах» <span class="src">[М-FA-AS]</span>.</li>
+          <li><b>Крок = номер + коротка дія + пояснення</b> у First Aid, iFixit, Медичній справі <span class="src">[М-FA-GP; М-IFX-G]</span>.</li>
+          <li><b>Маркери довіри:</b> дата, автор, статус «Чинний» <span class="src">[скрін dec-entry, ifixit-guide]</span>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Три відмінності</h4>
+        <ol>
+          <li><b>Формат кроків:</b> живий текст з візуалом (iFixit, First Aid) проти картинки, DOC чи PDF (Медична справа, ДЕЦ).</li>
+          <li><b>Чий вміст:</b> універсальний проти вмісту відділення (Eolas). Потребу у «своїй версії» закривають документом Word <span class="src">[скрін dec-local-protocols; М-MS-A]</span>.</li>
+          <li><b>Завершення:</b> iFixit рахує виконання, First Aid нагороджує. Інші закінчуються документом.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Скріни публічних сторінок</h3>
+    <div class="shots">
+      <figure><a href="screens/04-medsprava-home-mobile.png"><img src="screens/04-medsprava-home-mobile.png" alt="Головна Медичної справи на телефоні" loading="lazy"></a><figcaption><b>Медична справа — головна</b>Банер і статті для керівників</figcaption></figure>
+      <figure><a href="screens/04-medsprava-article-steps-mobile.png"><img src="screens/04-medsprava-article-steps-mobile.png" alt="Кроки алгоритму картинкою" loading="lazy" style="object-position: bottom"></a><figcaption><b>Медична справа — кроки</b>Таблиця Word картинкою, «Скачати»</figcaption></figure>
+      <figure><a href="screens/04-dec-entry-mobile.png"><img src="screens/04-dec-entry-mobile.png" alt="Картка хвороби в реєстрі ДЕЦ" loading="lazy"></a><figcaption><b>ДЕЦ — картка хвороби</b>Статус «Чинний», відповідь у PDF</figcaption></figure>
+      <figure><a href="screens/04-dec-local-protocols-mobile.png"><img src="screens/04-dec-local-protocols-mobile.png" alt="Розробка локальних протоколів ДЕЦ" loading="lazy"></a><figcaption><b>ДЕЦ — локальні протоколи</b>Потреба у «своїй версії»</figcaption></figure>
+      <figure><a href="screens/04-ifixit-guide-mobile.png"><img src="screens/04-ifixit-guide-mobile.png" alt="Гайд iFixit на телефоні" loading="lazy"></a><figcaption><b>iFixit — гайд</b>Час, складність, «What you need»</figcaption></figure>
+    </div>
+    <div class="shots" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+      <figure><a href="screens/04-firstaid-googleplay-desktop.png"><img src="screens/04-firstaid-googleplay-desktop.png" alt="First Aid у Google Play" loading="lazy" style="height:auto"></a><figcaption><b>First Aid — Google Play</b>Перший знімок — навчання, далі тести й нагороди</figcaption></figure>
+      <figure><a href="screens/04-eolas-googleplay-desktop.png"><img src="screens/04-eolas-googleplay-desktop.png" alt="Eolas у Google Play" loading="lazy" style="height:auto"></a><figcaption><b>Eolas — Google Play</b>Простір відділення й пошук</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <h2>Бенчмарк</h2>
+    <p><b>Вимір:</b> «Відповідь за кілька секунд, зрозуміла навіть у стресі» — найслабший рядок матриці. <b>Чого не бачить людина:</b> першої дії, яку треба зробити просто зараз. Між відкриттям і кроком 1 стоять навчання, банери, файли чи вступ, а сам крок подано дрібним текстом, картинкою або PDF <span class="src">[<a href="notes/05-benchmark.md">05-benchmark</a>]</span>.</p>
+    <p>Вісім критеріїв, шкала 1–5. «н/д» — немає даних. Середнє рахували лише за критеріями з даними.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Критерій</th><th>ARC First Aid</th><th>SideChef</th><th>Google Maps</th><th>Pedi STAT</th></tr></thead>
+      <tbody>
+        <tr><th>К1 Шлях до першої дії</th><td class="score">3</td><td class="score">2</td><td class="score">3</td><td class="score">4</td></tr>
+        <tr><th>К2 Перший екран веде до дії</th><td class="score">2</td><td class="score">2</td><td class="score">3</td><td class="score">5</td></tr>
+        <tr><th>К3 Один крок — одна дія</th><td class="score">3</td><td class="score">3</td><td class="score">5</td><td class="score">4</td></tr>
+        <tr><th>К4 Видно, де я</th><td class="score">4</td><td class="score">5</td><td class="score">4</td><td>н/д</td></tr>
+        <tr><th>К5 Візуал на кроці</th><td class="score">3</td><td class="score">5</td><td class="score">5</td><td class="score">2</td></tr>
+        <tr><th>К6 Руки зайняті</th><td class="score">4</td><td class="score">4</td><td class="score">5</td><td>н/д</td></tr>
+        <tr><th>К7 Захист від помилки</th><td class="score">3</td><td class="score">2</td><td class="score">5</td><td class="score">5</td></tr>
+        <tr><th>К8 Без мережі й входу</th><td class="score">4</td><td>н/д</td><td class="score">3</td><td class="score">5</td></tr>
+        <tr><th>Середнє</th><td class="score">3,3</td><td class="score">3,3</td><td class="score">4,1</td><td class="score">4,2</td></tr>
+        <tr><th>Джерела</th><td class="src">[GP-ARC]</td><td class="src">[GP-SC; DT-SC]</td><td class="src">[GP-GM; H-GM-NAV; H-GM-OFF]</td><td class="src">[GP-PS; AS-PS]</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Бали — експертна оцінка за знімками з магазинів, довідкою й відгуками. Застосунки не встановлювали: <span class="nd">дані не підтверджені</span> тестуванням. Обґрунтування кожного бала — у <a href="notes/05-benchmark.md#3-оцінки">05-benchmark</a>.</p>
+
+    <h3>Топ-3 механізми для MVP</h3>
+    <div class="cards">
+      <div class="card good"><h4>1. Екран кроку як у SideChef</h4><p>Один крок на екран, «Крок N з M», фото чи відео цього кроку, таймер у кроці. SideChef показує «Step 4 of 7» з відео й «Start timer» <span class="src">[скрін sidechef; GP-SC]</span>. Медсестра в конструкторі додає медіа до кроку, а не до всієї процедури.</p></div>
+      <div class="card good"><h4>2. Один ввід і видима формула, як у Pedi STAT</h4><p>Калькулятор один раз запитує, скільки крапель в 1 мл дає система, запам'ятовує це й показує формулу поруч із результатом. У Pedi STAT — «0.01 mg/kg × 12.0 kg ÷ 1 mg/mL» і перевірка максимуму <span class="src">[скрін pedistat; GP-PS]</span>. Бриф вимагає, щоб кількість крапель в 1 мл було видно <span class="src">[CLAUDE.md, питання 4]</span>.</p></div>
+      <div class="card good"><h4>3. Прямий вхід, як «Give Care» в ARC</h4><p>«Перша допомога» має окремий вхід без акаунта, з кнопкою 103/112. ARC: «Call 911», «Audible Metronome», теми екстрених дій <span class="src">[скрін arcfa; GP-ARC]</span>.</p></div>
+      <div class="card bad"><h4>Не спрацює: квізи, значки, серії перед допомогою</h4><p>ARC і IFRC ставлять навчання на перший екран <span class="src">[скрін arcfa; М-FA-GP]</span>. Відгук: «Нащо взагалі якісь тести… як у школі першого класу?» <span class="src">[М-FA-GP, 03.09.2025]</span>. Будь-який такий шар забирає секунди, які обіцяє бриф. Навчання лишається, але окремо.</p></div>
+    </div>
+
+    <h3>Знімки з магазинів</h3>
+    <div class="shots wide">
+      <figure><a href="screens/05-sidechef-store-shots.png"><img src="screens/05-sidechef-store-shots.png" alt="Знімки SideChef з Google Play" loading="lazy"></a><figcaption><b>SideChef</b>Перший знімок — «Step 4 of 7», відео в кроці, «Start timer» <span class="src">[GP-SC]</span></figcaption></figure>
+      <figure><a href="screens/05-pedistat-store-shots.png"><img src="screens/05-pedistat-store-shots.png" alt="Знімки Pedi STAT з Google Play" loading="lazy"></a><figcaption><b>Pedi STAT</b>Ввід ваги, формула й «Max single dose ✓ within», дані пацієнта внизу <span class="src">[GP-PS]</span></figcaption></figure>
+      <figure><a href="screens/05-arcfa-store-shots.png"><img src="screens/05-arcfa-store-shots.png" alt="Знімки ARC First Aid з Google Play" loading="lazy"></a><figcaption><b>ARC First Aid</b>Квізи, «Give Care» з «Call 911», демо з прогресом, серії днів <span class="src">[GP-ARC]</span></figcaption></figure>
+      <figure><a href="screens/05-gmaps-store-shots.png"><img src="screens/05-gmaps-store-shots.png" alt="Знімки Google Maps з Google Play" loading="lazy"></a><figcaption><b>Google Maps</b>Другий знімок — плашка наступного маневру, «17 min · 2.7 mi» <span class="src">[GP-GM]</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="paterny">
+    <h2>Патерни</h2>
+    <p>На кроці 06 розглянули п'ять патернів: пошук, каталог, особиста полиця, майстер-тріаж і вхід з фізичного місця через QR чи NFC <span class="src">[<a href="notes/06-patterns.md">06-patterns</a>]</span>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Патерн</th><th>Людина…</th><th>Наш контекст</th></tr></thead>
+      <tbody>
+        <tr><th>Особиста полиця</th><td>повертається до свого</td><td><span class="tag yes">Обраний</span></td></tr>
+        <tr><th>Пошук</th><td>знає назву</td><td><span class="tag part">Другий</span> коли набір росте; для бібліотеки</td></tr>
+        <tr><th>Каталог</th><td>впізнає у списку</td><td>Для перегляду бібліотеки й навчання</td></tr>
+        <tr><th>Майстер-тріаж</th><td>знає ситуацію, не процедуру</td><td><span class="tag no">Не підходить</span></td></tr>
+        <tr><th>QR / NFC на місці</th><td>стоїть біля обладнання</td><td>Не для v1: потрібен дозвіл лікарні</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Обраний: особиста полиця (закріплене й нещодавнє)</h3>
+    <p>Перший екран — невеликий набір великих карток: що людина закріпила сама і що відкривала нещодавно. Одним дотиком картка відкривається одразу в режимі кроків. Приклади: вибране в Pedi STAT, фіксована вкладка «Give Care» в ARC <span class="src">[скрін pedistat, arcfa]</span>, «Збережене» в Telegram <span class="src">[03-competitors]</span>.</p>
+    <div class="cards">
+      <div class="card"><h4>1. Ядро — «Мій набір»</h4><p>Власні протоколи — «фактично особисті нотатки» <span class="src">[CLAUDE.md]</span>. Людина знає, що в неї є, тож полиця — природна обкладинка нотатника.</p></div>
+      <div class="card"><h4>2. 0–1 дотик до кроку 1</h4><p>Найвищий бал за К1 бенчмарку. Великі картки зручні однією рукою. Що полиця швидша за пошук саме в медсестер — <span class="nd">дані не підтверджені</span>.</p></div>
+      <div class="card"><h4>3. Офлайн і два простори</h4><p>Не потрібні сервер чи індекс, а офлайн — вимога брифу. Офіційне й власне легко розвести, бо бриф каже, що вони «не змішуються».</p></div>
+    </div>
+    <p><b>Не підходить — майстер-тріаж:</b> медсестра знає, яку процедуру робить; конструктор не створює деревá рішень; кожна гілка — клінічне рішення, а бриф забороняє вигадувати медичний зміст.</p>
+    <p class="note">Склад головного екрана бриф відносить до UX-етапу, тому полиця — рекомендація дослідження, а не рішення. З якої кількості процедур полиця перестає справлятися — <span class="nd">дані не підтверджені</span>.</p>
+  </section>
+
+  <section id="vysnovky">
+    <h2>Висновки</h2>
+    <p>Для кожної прогалини — гіпотеза і розділ, з якого вона випливає. Гіпотези ще не перевірені.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Прогалина</th><th>Гіпотеза</th><th>Звідки</th><th>Як перевірити</th></tr></thead>
+      <tbody>
+        <tr><th>Г1</th><td>Між відкриттям і першим кроком стоять навчання, банери, вступ <span class="src">[скрін medsprava-home; М-FA-GP; М-EO-AS]</span></td><td>Якщо перший екран — полиця, що одразу відкриває крок 1, медсестра дійде до першої дії за 1 дотик</td><td>Конкуренти, Патерни</td><td>Час до кроку 1 на прототипі</td></tr>
+        <tr><th>Г2</th><td>Кроки подано картинкою, DOC чи PDF <span class="src">[скрін medsprava-article-steps, dec-entry]</span></td><td>Якщо крок — живий текст з дієслова, один на екран, з «N з M» і медіа, людина рідше губитиметься в процедурі</td><td>Конкуренти, Бенчмарк</td><td>PDF проти режиму кроків: помилки, пропущені кроки</td></tr>
+        <tr><th>Г3</th><td>«Свою версію» роблять у Word; Eolas — лише EN і через заклад <span class="src">[скрін dec-local-protocols; М-MS-A; М-EO-AS]</span></td><td>Якщо можна скопіювати процедуру з бібліотеки й змінити під відділення, медсестра перенесе туди паперові нотатки</td><td>Конкуренти</td><td>Інтерв'ю. Чи ведуть такі нотатки — <span class="nd">дані не підтверджені</span></td></tr>
+        <tr><th>Г4</th><td>Користувачі просять кращого пошуку <span class="src">[М-FA-AS]</span></td><td>Якщо пошук — другий вхід, офлайн, з формами слів і синонімами, він закриє рідкісні процедури</td><td>Конкуренти, Патерни</td><td>Як медсестри називають процедури. Частота невдач — <span class="nd">дані не підтверджені</span></td></tr>
+        <tr><th>Г5</th><td>Медична справа й ДЕЦ не гарантують роботу без мережі <span class="src">[04-matrix, «Офлайн»]</span></td><td>Якщо «Мій набір» повністю працює офлайн без входу, застосунок відкриється там, де немає зв'язку</td><td>Конкуренти</td><td>Інтерв'ю. Як часто немає мережі — <span class="nd">дані не підтверджені</span></td></tr>
+        <tr><th>Г6</th><td>Першу допомогу сховано за навчанням, тести дратують <span class="src">[М-FA-GP]</span></td><td>Якщо в «Першу допомогу» окремий вхід без акаунта, з 103/112 і без квізів, людина без підготовки дійде до дії швидше</td><td>Бенчмарк, Конкуренти</td><td>Прототип з людьми без медичної освіти</td></tr>
+        <tr><th>Г7</th><td>Калькулятора крапель з видимою формулою в матриці немає. Калькулятори окремо не досліджували: <span class="nd">дані не підтверджені</span></td><td>Якщо калькулятор запам'ятовує систему й показує формулу, медсестра перевірить розрахунок очима</td><td>Бенчмарк</td><td>Огляд калькуляторів інфузій, контрольні приклади</td></tr>
+        <tr><th>Г8</th><td>Стану «зроблено» після кроків немає <span class="src">[04-matrix, «Завершення»]</span></td><td>Якщо кінець — простий екран «Готово» без журналу й даних пацієнта, буде відчуття завершеності без ризику для даних</td><td>Конкуренти</td><td>Інтерв'ю. Чи потрібне завершення — <span class="nd">дані не підтверджені</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+</body>
+</html>

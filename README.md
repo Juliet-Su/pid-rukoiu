@@ -20,14 +20,20 @@
 - Безкоштовно.
 
 ## Статус
-Бриф узгоджено, розробка ще не почалася.
+Бриф узгоджено, дослідження конкурентів і патернів зібрано, розробка ще не почалася.
 
 Репо: https://github.com/Juliet-Su/pid-rukoiu · Сайт: https://juliet-su.github.io/pid-rukoiu/
 
 ## Артефакти
 - [CLAUDE.md](CLAUDE.md) — повний бриф, відкриті питання, правила репо
 - [index.html](index.html) — стартова сторінка ([на сайті](https://juliet-su.github.io/pid-rukoiu/))
-- [research/](research/) — дослідження (поки порожньо)
-- [research/screens/](research/screens/) — скриншоти й розбір екранів (поки порожньо)
+- [research/](research/) — дослідження
+- [research/research.md](research/research.md) — підсумок досліджень 03–06: конкуренти, бенчмарк, патерни, гіпотези
+- [research/research.html](research/research.html) — та сама зведена сторінка в HTML ([на сайті](https://juliet-su.github.io/pid-rukoiu/research/research.html))
+- [research/notes/03-competitors.md](research/notes/03-competitors.md) — конкуренти: хард, софт, аспіраційні
+- [research/notes/04-matrix.md](research/notes/04-matrix.md) — матриця п’яти конкурентів за осями задачі
+- [research/notes/05-benchmark.md](research/notes/05-benchmark.md) — бенчмарк виміру «відповідь за кілька секунд»
+- [research/notes/06-patterns.md](research/notes/06-patterns.md) — п'ять UX-патернів для ключової задачі й вибір
+- [research/screens/](research/screens/) — скріни відкритих сторінок конкурентів (`04-…`) і знімки з магазинів (`05-…`)
 - [_nav/tree.js](_nav/tree.js) — дерево сторінок навігатора
 - [_nav/nav.js](_nav/nav.js), [_nav/nav.css](_nav/nav.css) — скрипт і стилі навігатора
